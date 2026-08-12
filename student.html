@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Details - LearnWise AI</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="logo">🎓</div>
+
+        <h1>LearnWise AI</h1>
+
+        <h2>Tell us about yourself</h2>
+
+        <form>
+
+            <label for="name">Your Name</label>
+            <input
+                type="text"
+                id="name"
+                placeholder="Enter your name"
+            >
+
+            <label for="course">Course</label>
+            <input
+                type="text"
+                id="course"
+                placeholder="Example: B.Tech IT"
+            >
+
+            <label for="year">Year</label>
+            <select id="year">
+                <option>1st Year</option>
+                <option>2nd Year</option>
+                <option>3rd Year</option>
+                <option>4th Year</option>
+            </select>
+
+            <label for="subject">Choose Subject</label>
+            <select id="subject">
+                <option>Java</option>
+                <option>Python</option>
+                <option>SQL</option>
+                <option>Data Structures</option>
+            </select>
+
+            <button type="button" onclick="continueLearning()">
+                Continue
+            </button>
+
+        </form>
+
+    </div>
+
+    <script>
+       function continueLearning() {
+
+    let name = document.getElementById("name").value;
+    let course = document.getElementById("course").value;
+    let year = document.getElementById("year").value;
+    let subject = document.getElementById("subject").value;
+
+    if (name === "") {
+        alert("Please enter your name.");
+        return;
+    }
+
+    if (course === "") {
+        alert("Please enter your course.");
+        return;
+    }
+
+    // Save student details
+    localStorage.setItem("studentName", name);
+    localStorage.setItem("course", course);
+    localStorage.setItem("year", year);
+    localStorage.setItem("subject", subject);
+
+    // Go to quiz
+    window.location.href = "quiz.html";
+}
+    </script>
+
+</body>
+
+</html>

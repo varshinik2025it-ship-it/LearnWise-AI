@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Progress - LearnWise AI</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="logo">📈</div>
+
+        <h1>LearnWise AI</h1>
+
+        <h2>Your Progress Dashboard</h2>
+
+        <div class="analysis-box">
+
+            <h3>📊 Assessment Result</h3>
+
+            <p>
+                Your Current Score:
+                <b id="currentScore">0%</b>
+            </p>
+
+            <p>
+                Previous Score:
+                <b>60%</b>
+            </p>
+
+            <p>
+                Improvement:
+                <b id="improvement">0%</b>
+            </p>
+
+        </div>
+
+        <div class="analysis-box">
+
+            <h3>💪 Your Strengths</h3>
+
+            <p>✅ Java Basics</p>
+            <p>✅ Programming Fundamentals</p>
+
+        </div>
+
+        <div class="analysis-box">
+
+            <h3>🎯 Areas to Improve</h3>
+
+            <p>⚠️ Advanced Problems</p>
+            <p>⚠️ Problem Solving</p>
+
+        </div>
+
+        <button onclick="finishLearning()">
+            Finish
+        </button>
+
+    </div>
+
+
+    <script>
+
+        let score = Number(localStorage.getItem("score")) || 0;
+
+        document.getElementById("currentScore").innerText =
+            score + "%";
+
+
+        let improvement = score - 60;
+
+        if (improvement < 0) {
+            improvement = 0;
+        }
+
+        document.getElementById("improvement").innerText =
+            "+" + improvement + "%";
+
+
+      function finishLearning() {
+
+    window.location.href = "index.html";
+
+}
+
+    </script>
+
+</body>
+
+</html>

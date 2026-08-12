@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Assessment - LearnWise AI</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+<div class="container">
+
+    <div class="logo">📝</div>
+
+    <h1>LearnWise AI</h1>
+
+    <h2 id="quizTitle">Skill Assessment</h2>
+
+    <p>
+        Answer these questions to identify your
+        strengths and weaknesses.
+    </p>
+
+
+    <!-- QUESTIONS WILL APPEAR HERE -->
+
+    <form id="quizForm"></form>
+
+
+    <button type="button"
+            onclick="calculateScore()">
+
+        Submit Assessment
+
+    </button>
+
+</div>
+
+
+<script>
+
+
+/* =====================================================
+   QUESTION BANK
+   ===================================================== */
+
+const questionSets = {
+
+
+    /* =================================================
+       JAVA
+       ================================================= */
+
+    Java: [
+
+        {
+            question: `What is the output?
+
+int a = 10;
+int b = 20;
+System.out.println(a + b);`,
+
+            options: [
+                "30",
+                "1020",
+                "20",
+                "10"
+            ],
+
+            answer: 0
+        },
+
+
+        {
+            question:
+            "Which keyword is used to create an object in Java?",
+
+            options: [
+                "class",
+                "object",
+                "new",
+                "create"
+            ],
+
+            answer: 2
+        },
+
+
+        {
+            question: `What is the output?
+
+int x = 5;
+x++;
+System.out.println(x);`,
+
+            options: [
+                "4",
+                "5",
+                "6",
+                "7"
+            ],
+
+            answer: 2
+        },
+
+
+        {
+            question:
+            "Which OOP concept allows a child class to acquire properties and methods from a parent class?",
+
+            options: [
+                "Encapsulation",
+                "Inheritance",
+                "Abstraction",
+                "Polymorphism"
+            ],
+
+            answer: 1
+        },
+
+
+        {
+            question: `What is the output?
+
+for (int i = 1; i <= 3; i++) {
+    System.out.print(i + " ");
+}`,
+
+            options: [
+                "0 1 2",
+                "1 2 3",
+                "1 2",
+                "3 2 1"
+            ],
+
+            answer: 1
+        },
+
+
+        {
+            question:
+            "Which data type is used to store a whole number in Java?",
+
+            options: [
+                "double",
+                "char",
+                "int",
+                "boolean"
+            ],
+
+            answer: 2
+        },
+
+
+        {
+            question: `What is the output?
+
+int[] numbers = {10, 20, 30, 40};
+System.out.println(numbers[2]);`,
+
+            options: [
+                "10",
+                "20",
+                "30",
+                "40"
+            ],
+
+            answer: 2
+        },
+
+
+        {
+            question:
+            "Which method compares the contents of two String objects?",
+
+            options: [
+                "==",
+                "equals()",
+                "compare()",
+                "match()"
+            ],
+
+            answer: 1
+        },
+
+
+        {
+            question: `What is the output?
+
+int a = 15;
+int b = 4;
+System.out.println(a % b);`,
+
+            options: [
+                "2",
+                "3",
+                "3.75",
+                "4"
+            ],
+
+            answer: 1
+        },
+
+
+        {
+            question:
+            "Which keyword is used to inherit a class in Java?",
+
+            options: [
+                "implements",
+                "inherits",
+                "extends",
+                "super"
+            ],
+
+            answer: 2
+        }
+
+    ],
+
+
+
+    /* =================================================
+       PYTHON
+       ================================================= */
+
+    Python: [
+
+        {
+            question: `What is the output?
+
+a = 10
+b = 20
+print(a + b)`,
+
+            options: [
+                "30",
+                "1020",
+                "20",
+                "10"
+            ],
+
+            answer: 0
+        },
+
+
+        {
+            question:
+            "Which keyword is used to define a function in Python?",
+
+            options: [
+                "function",
+                "define",
+                "def",
+                "fun"
+            ],
+
+            answer: 2
+        },
+
+
+        {
+            question: `What is the output?
+
+for i in range(1, 4):
+    print(i, end=" ")`,
+
+            options: [
+                "0 1 2",
+                "1 2 3",
+                "1 2 3 4",
+                "0 1 2 3"
+            ],
+
+            answer: 1
+        },
+
+
+        {
+            question:
+            "Which data structure is mutable in Python?",
+
+            options: [
+                "Tuple",
+                "String",
+                "List",
+                "Integer"
+            ],
+
+            answer: 2
+        },
+
+
+        {
+            question: `What is the output?
+
+numbers = [10, 20, 30]
+print(numbers[1])`,
+
+            options: [
+                "10",
+                "20",
+                "30",
+                "Error"
+            ],
+
+            answer: 1
+        },
+
+
+        {
+            question:
+            "Which symbol is used to start a comment in Python?",
+
+            options: [
+                "//",
+                "#",
+                "/*",
+                "--"
+            ],
+
+            answer: 1
+        },
+
+
+        {
+            question: `What is the output?
+
+x = 10
+
+if x > 5:
+    print("Yes")
+else:
+    print("No")`,
+
+            options: [
+                "Yes",
+                "No",
+                "10",
+                "Error"
+            ],
+
+            answer: 0
+        },
+
+
+        {
+            question:
+            "Which operator performs floor division in Python?",
+
+            options: [
+                "/",
+                "%",
+                "//",
+                "**"
+            ],
+
+            answer: 2
+        },
+
+
+        {
+            question: `What is the output?
+
+numbers = [1, 2, 3]
+numbers.append(4)
+print(numbers)`,
+
+            options: [
+                "[1, 2, 3]",
+                "[1, 2, 3, 4]",
+                "[4, 1, 2, 3]",
+                "Error"
+            ],
+
+            answer: 1
+        },
+
+
+        {
+            question:
+            "Which keyword is used to create a class in Python?",
+
+            options: [
+                "object",
+                "class",
+                "struct",
+                "define"
+            ],
+
+            answer: 1
+        }
+
+    ],
+
+
+
+    /* =================================================
+       SQL
+       ================================================= */
+
+    SQL: [
+
+        {
+            question: `What does this query return?
+
+SELECT name
+FROM Students
+WHERE id = 2;`,
+
+            options: [
+                "Ravi",
+                "Priya",
+                "Arun",
+                "All students"
+            ],
+
+            answer: 1
+        },
+
+
+        {
+            question:
+            "Which SQL command is used to retrieve data?",
+
+            options: [
+                "INSERT",
+                "UPDATE",
+                "SELECT",
+                "DELETE"
+            ],
+
+            answer: 2
+        },
+
+
+        {
+            question: `What does this query return?
+
+SELECT name
+FROM Students
+WHERE marks > 70;`,
+
+            options: [
+                "Ravi and Priya",
+                "Priya and Arun",
+                "Ravi and Arun",
+                "Only Arun"
+            ],
+
+            answer: 2
+        },
+
+
+        {
+            question:
+            "Which key uniquely identifies each row in a table?",
+
+            options: [
+                "Foreign Key",
+                "Primary Key",
+                "Candidate Value",
+                "Index Key"
+            ],
+
+            answer: 1
+        },
+
+
+        {
+            question: `What does this query return?
+
+SELECT COUNT(*)
+FROM Students;`,
+
+            options: [
+                "1",
+                "2",
+                "3",
+                "0"
+            ],
+
+            answer: 2
+        },
+
+
+        {
+            question:
+            "Which clause is used to filter rows?",
+
+            options: [
+                "HAVING",
+                "ORDER BY",
+                "WHERE",
+                "GROUP BY"
+            ],
+
+            answer: 2
+        },
+
+
+        {
+            question: `What does this query do?
+
+SELECT name
+FROM Students
+ORDER BY marks DESC;`,
+
+            options: [
+                "Sorts marks from low to high",
+                "Sorts marks from high to low",
+                "Deletes students",
+                "Groups students"
+            ],
+
+            answer: 1
+        },
+
+
+        {
+            question:
+            "Which clause is used to group rows having the same value?",
+
+            options: [
+                "GROUP BY",
+                "ORDER BY",
+                "WHERE",
+                "JOIN"
+            ],
+
+            answer: 0
+        },
+
+
+        {
+            question: `What does this query return?
+
+SELECT name
+FROM Employees
+WHERE salary >= 45000;`,
+
+            options: [
+                "Ravi",
+                "Priya",
+                "Priya and Arun",
+                "All employees"
+            ],
+
+            answer: 2
+        },
+
+
+        {
+            question:
+            "Which operation combines rows from two or more related tables?",
+
+            options: [
+                "GROUP BY",
+                "JOIN",
+                "ORDER BY",
+                "INSERT"
+            ],
+
+            answer: 1
+        }
+
+    ]
+
+};
+
+
+
+/* =====================================================
+   GET SELECTED SUBJECT
+   ===================================================== */
+
+const subject =
+    localStorage.getItem("subject") || "Java";
+
+
+const questions =
+    questionSets[subject];
+
+
+/* =====================================================
+   CHANGE TITLE
+   ===================================================== */
+
+document.getElementById("quizTitle").innerText =
+    subject + " Skill Assessment";
+
+
+
+/* =====================================================
+   LOAD QUESTIONS
+   ===================================================== */
+
+function loadQuiz() {
+
+
+    const form =
+        document.getElementById("quizForm");
+
+
+    form.innerHTML = "";
+
+
+    questions.forEach((q, index) => {
+
+
+        const div =
+            document.createElement("div");
+
+
+        div.className = "question";
+
+
+        div.innerHTML = `
+
+            <p>
+                <b>
+                    ${index + 1}.
+                    ${q.question.replace(/\n/g, "<br>")}
+                </b>
+            </p>
+
+
+            ${q.options.map((option, i) => `
+
+                <label>
+
+                    <input
+                        type="radio"
+                        name="q${index}"
+                        value="${i}"
+                    >
+
+                    ${option}
+
+                </label>
+
+            `).join("")}
+
+        `;
+
+
+        form.appendChild(div);
+
+    });
+
+}
+
+
+
+/* =====================================================
+   CALCULATE SCORE
+   ===================================================== */
+
+function calculateScore() {
+
+
+    let score = 0;
+
+    let unanswered = 0;
+
+
+    questions.forEach((q, index) => {
+
+
+        const selected =
+            document.querySelector(
+                `input[name="q${index}"]:checked`
+            );
+
+
+        if (!selected) {
+
+            unanswered++;
+
+        }
+
+
+        else if (
+            Number(selected.value) === q.answer
+        ) {
+
+            score++;
+
+        }
+
+    });
+
+
+
+    /* CHECK UNANSWERED */
+
+    if (unanswered > 0) {
+
+        alert(
+            "Please answer all 10 questions.\n\n" +
+            "Unanswered questions: " +
+            unanswered
+        );
+
+        return;
+
+    }
+
+
+
+    /* CALCULATE PERCENTAGE */
+
+    const percentage =
+        Math.round(
+            (score / questions.length) * 100
+        );
+
+
+
+    /* SAVE RESULT */
+
+    localStorage.setItem(
+        "score",
+        percentage
+    );
+
+
+    localStorage.setItem(
+        "correctAnswers",
+        score
+    );
+
+
+    localStorage.setItem(
+        "totalQuestions",
+        questions.length
+    );
+
+
+    localStorage.setItem(
+        "subject",
+        subject
+    );
+
+
+
+    /* GO TO ANALYSIS */
+
+    window.location.href =
+        "analysis.html";
+
+}
+
+
+/* =====================================================
+   START QUIZ
+   ===================================================== */
+
+loadQuiz();
+
+
+</script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Skill Analysis - LearnWise AI</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="logo">📊</div>
+
+        <h1>LearnWise AI</h1>
+
+        <h2>Your Skill Analysis</h2>
+
+        <p id="scoreText"></p>
+
+        <div class="analysis-box">
+
+            <h3>Performance</h3>
+
+            <p id="performance"></p>
+
+            <h3>Recommended Focus</h3>
+
+            <p id="recommendation"></p>
+
+        </div>
+
+        <button onclick="goToPlan()">
+            View Personalized Study Plan
+        </button>
+
+    </div>
+
+
+    <script>
+
+        let score = localStorage.getItem("score");
+
+        if (score === null) {
+            score = 0;
+        }
+
+        score = Number(score);
+
+        document.getElementById("scoreText").innerHTML =
+            "Your overall score: <b>" + score + "%</b>";
+
+
+        let performance = "";
+        let recommendation = "";
+
+        if (score >= 80) {
+
+            performance = "🟢 Excellent! You have a strong understanding.";
+            recommendation = "Continue practicing advanced topics.";
+
+        } else if (score >= 50) {
+
+            performance = "🟡 Good, but there are some areas to improve.";
+            recommendation = "Practice your weaker topics before moving to advanced topics.";
+
+        } else {
+
+            performance = "🔴 You need more practice in the basic concepts.";
+            recommendation = "Start with fundamentals and practice regularly.";
+
+        }
+
+
+        document.getElementById("performance").innerHTML = performance;
+
+        document.getElementById("recommendation").innerHTML =
+            recommendation;
+
+
+        function goToPlan() {
+
+            window.location.href = "plan.html";
+
+        }
+
+    </script>
+
+</body>
+
+</html>
